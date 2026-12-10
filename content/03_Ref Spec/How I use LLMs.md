@@ -1,6 +1,3 @@
----
-dg-publish: true
----
 source:
 relations: [[-AI 人工智能]] [[-AI-llm]] 
 type: [[=方]]

@@ -1,6 +1,3 @@
----
-dg-publish: true
----
 [[-markdown]] [[-html]]
 
 包含 `display: flex` 的容器代码本身就已经实现了**强制横向并列**（`flex` 布局默认的方向就是水平排布）。

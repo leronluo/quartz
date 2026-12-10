@@ -1,6 +1,3 @@
----
-dg-publish: true
----
 
 
 >**`^!n`**: `^` 代表 `Ctrl`，`!` 代表 `Alt`，所以 `^!n` 就是 **Ctrl+Alt+n**。

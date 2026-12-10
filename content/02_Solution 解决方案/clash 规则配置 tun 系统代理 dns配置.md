@@ -1,6 +1,3 @@
----
-dg-publish: false
----
 [[-dns]] 
 
 总结: clash配置原理非常复杂, 不求甚解, 采用通用方案如下(依grok):

@@ -1,6 +1,3 @@
----
-dg-publish: true
----
 
 [[--运行法 RISC架构引喻]]
 

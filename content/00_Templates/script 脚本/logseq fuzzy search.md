@@ -1,6 +1,3 @@
----
-dg-publish: true
----
 
 
 des: 适合logseq fuzzy search搜索 用fzf grep搜索文件内容 batcat预览 并用execute 用code打开文件

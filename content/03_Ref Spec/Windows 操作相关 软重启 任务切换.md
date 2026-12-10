@@ -1,6 +1,3 @@
----
-dg-publish: true
----
 ## 任务切换
 
 > so for me alt-tab only work best at back and forth switch between two windows, which is rarely my case. win+tab is better in other cases, due to multiple screens seperation. exept that it has more lag/delay than alt-tab

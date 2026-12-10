@@ -1,8 +1,3 @@
----
-dg-home: "true"
-"dg-publish:": "true"
-dg-publish: true
----
 
 cf: [[AI与人类协作的生态]] 
 

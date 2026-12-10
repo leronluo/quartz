@@ -1,6 +1,3 @@
----
-dg-publish: true
----
 **11, 更改ngnix中vhost文件.** 我自己主机的地址在: /usr/local/nginx/conf/vhost
 
 其中, 遇到问题是, 关于ssl的, 我曾有两个配置文件, 监听了ssl入站的call, 导致浏览器https输入, 自动连接到了这两个配置文件, 而跳过了应有的. 解决: 删了相关的ssl文件. 关于ssl, 由于我用cloudflare代理, 它可以自动配置ssl, 由于我的主机上没有做ssl, 所以在cloudflare中要选择flexible, 这样就可以’假装’ssl(实际从cloudflare<>主机ip, 还是http), 但提高了浏览体验, 解决了浏览器输入https不能访问或者报警等问题.
