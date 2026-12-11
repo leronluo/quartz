@@ -3,6 +3,34 @@
 
 
 
+### 2026-12-11 更新配置 @gemini4
+```
+# 1. fzf 历史命令模糊搜索（Ctrl + r）
+if (Get-Command fzf -ErrorAction SilentlyContinue) {
+    Set-PSReadLineKeyHandler -Chord 'Ctrl+r' -ScriptBlock {
+        $cmd = Get-History |
+            Select-Object -ExpandProperty CommandLine |
+            Where-Object { $_ -and $_.Trim() -ne '' } |
+            Select-Object -Unique |
+            fzf --reverse --height 40%
+        if ($cmd) {
+            [Microsoft.PowerShell.PSConsoleReadLine]::Insert($cmd)
+        }
+    }
+}
+
+# 2. Tab 菜单补全与 Shift+Tab 反向补全
+Set-PSReadLineKeyHandler -Key Tab -Function MenuComplete
+Set-PSReadLineKeyHandler -Key Shift+Tab -Function TabCompletePrevious
+
+# 3. zoxide 快速路径跳转
+if (Get-Command zoxide -ErrorAction SilentlyContinue) {
+    $zoxideInit = (zoxide init powershell 2>$null) -join "`n"
+    if (-not [string]::IsNullOrWhiteSpace($zoxideInit)) {
+        Invoke-Expression $zoxideInit
+    }
+}
+```
 
 ### 2026-05-18
 ---
@@ -38,13 +66,14 @@ Import-Module Terminal-Icons
 
 ### 二、 核心用例与实战演练
 
-|**任务**|**工具**|**操作用例**|
-|---|---|---|
-|**快速跳转**|`zoxide`|输入 `z 关键词` (如 `z proj`)，自动匹配并进入你最常去的文件夹。|
-|**历史查询**|`fzf`|按 `Ctrl + r` 调出搜索框，输入指令片段，上下键选中并回车直接重用。|
-|**路径补全**|`Tab`|输入 `cd` 后按 `Tab`，在弹出菜单中循环查看当前目录下的子文件夹，Enter 确认。|
-|**自动预测**|`PSReadLine`|尝试输入之前打过的命令开头，直接按 **右箭头 `→`** 一键补全完整命令。|
-|**视觉识别**|`Terminal-Icons`|执行 `ls` 或 `dir`，查看带彩色图标的文件列表，快速区分文件类型。|
+| **任务**   | **工具**           | **操作用例**                                        |
+| -------- | ---------------- | ----------------------------------------------- |
+| **快速跳转** | `zoxide`         | 输入 `z 关键词` (如 `z proj`)，自动匹配并进入你最常去的文件夹。        |
+| **历史查询** | `fzf`            | 按 `Ctrl + r` 调出搜索框，输入指令片段，上下键选中并回车直接重用。         |
+| **路径补全** | `Tab`            | 输入 `cd` 后按 `Tab`，在弹出菜单中循环查看当前目录下的子文件夹，Enter 确认。 |
+| **自动预测** | `PSReadLine`     | 尝试输入之前打过的命令开头，直接按 **右箭头 `→`** 一键补全完整命令。         |
+| **视觉识别** | `Terminal-Icons` | 执行 `ls` 或 `dir`，查看带彩色图标的文件列表，快速区分文件类型。          |
+**Oh My Posh** 是一个终端主题/提示符美化工具（prompt theme engine）。它把命令行前面的提示符（显示当前目录、Git 分支、时间、错误码等）变成可高度定制的样式，支持 Windows PowerShell、CMD、WSL、macOS、Linux 等几乎所有终端。你可以把它理解成“终端的化妆品”。
 
 ---
 
