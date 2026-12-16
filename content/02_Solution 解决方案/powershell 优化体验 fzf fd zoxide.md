@@ -3,18 +3,26 @@
 
 
 
-### 2026-12-11 更新配置 @gemini4
+### 2026-12-16 更新配置 @gemini4
 ```
-# 1. fzf 历史命令模糊搜索（Ctrl + r）
+# 0. PSReadLine 跨窗口历史保存与灰字预测
+
+Set-PSReadLineOption -HistorySaveStyle SaveIncrementally
+Set-PSReadLineOption -PredictionSource History
+Set-PSReadLineOption -PredictionViewStyle InlineView
+
+# 1. fzf 历史命令模糊搜索（Ctrl + r，读取跨窗口历史文件）
 if (Get-Command fzf -ErrorAction SilentlyContinue) {
     Set-PSReadLineKeyHandler -Chord 'Ctrl+r' -ScriptBlock {
-        $cmd = Get-History |
-            Select-Object -ExpandProperty CommandLine |
-            Where-Object { $_ -and $_.Trim() -ne '' } |
-            Select-Object -Unique |
-            fzf --reverse --height 40%
-        if ($cmd) {
-            [Microsoft.PowerShell.PSConsoleReadLine]::Insert($cmd)
+        $historyPath = (Get-PSReadLineOption).HistorySavePath
+        if (Test-Path $historyPath) {
+            $lines = @(Get-Content $historyPath -Encoding UTF8 -ErrorAction SilentlyContinue |
+                Where-Object { $_ -and $_.Trim() -ne '' })
+            [Array]::Reverse($lines)
+            $cmd = $lines | Select-Object -Unique | fzf --reverse --height 40%
+            if ($cmd) {
+                [Microsoft.PowerShell.PSConsoleReadLine]::Insert($cmd)
+            }
         }
     }
 }
